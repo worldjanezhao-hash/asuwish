@@ -3,12 +3,12 @@ function updateWishes(data,message) {
  let wishes=[...(data.wishes||[])];
  if(wished){const i=wishes.findIndex(w=>w.id===wished.id);const snapshot={...wished,entries:data.entries||[]};if(i<0)wishes.push(snapshot);else wishes[i]=snapshot;}
  let active=wished;
- const validate=w=>{if(!w||!w.name?.trim()||w.name.length>100||![w.goal,w.initial,w.weekly].every(Number.isSafeInteger)||w.goal<=0||w.initial<0||w.weekly<=0)throw Error('请填写有效的名称和金额');};
+ const validate=w=>{if((w.extras!==undefined&&(!Number.isSafeInteger(w.extras)||w.extras<0))||(w.deadline&&!/^\d{4}-\d{2}-\d{2}$/.test(w.deadline)))throw Error('预留金额或日期无效');if(!w||!w.name?.trim()||w.name.length>100||![w.goal,w.initial,w.weekly].every(Number.isSafeInteger)||w.goal<=0||w.initial<0||w.weekly<=0)throw Error('请填写有效的名称和金额');};
  if(message.type==='createWish') {validate(message.wish);active={...message.wish,id:message.id,createdAt:new Date().toISOString(),entries:[]};wishes.push(active);}
  else if(message.type==='switchWish'){active=wishes.find(w=>w.id===message.id);if(!active)throw Error('找不到这个心愿');}
  else {
   if(!active)throw Error('请先创建心愿');
-  if(message.type==='editWish'){const fields=message.fields;active={...active,name:fields.name,goal:fields.goal,weekly:fields.weekly};validate(active);}
+  if(message.type==='editWish'){const fields=message.fields;active={...active,name:fields.name,goal:fields.goal,weekly:fields.weekly,deadline:fields.deadline||'',extras:fields.extras||0};validate(active);}
   if(message.type==='completeWish'){
    if(active.completedAt)throw Error('这个心愿已经完成');
    if(!Number.isSafeInteger(message.spent)||message.spent<=0)throw Error('请填写实际花费');
