@@ -74,7 +74,7 @@ chrome.runtime.onMessage.addListener((message,sender,respond) => {
   if(sender.id!==chrome.runtime.id) return;
   serial(async()=>{
     const bridgeSender=sender.url?.startsWith('http://localhost:8765/') || sender.url?.startsWith('https://worldjanezhao-hash.github.io/asuwish/');
-    if(sender.tab && !bridgeSender) throw new Error('不受支持的网站来源');
+    if(sender.tab && !bridgeSender && !sender.url?.startsWith(chrome.runtime.getURL(''))) throw new Error('不受支持的网站来源');
     if(message.type==='readState') {
       return {data:await chrome.storage.local.get(['wish','entries','wishes','watchItems','observations','settings'])};
     }
