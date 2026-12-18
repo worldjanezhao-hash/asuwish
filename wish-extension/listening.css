@@ -368,5 +368,3 @@ dialog::backdrop { background:#4d30344d; }
 #cd-stage[data-charm=true] ~ #device-action .reel i { animation:none; }
 .listening:has([data-charm=true]) #progress::-webkit-progress-value,
 #cd-stage[data-charm=true] canvas.ready { transition:none; }
-
-#local-mode { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.55; }

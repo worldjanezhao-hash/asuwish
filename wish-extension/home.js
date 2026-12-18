@@ -51,7 +51,6 @@ async function render(){
   if(number!==renderNumber)return;
   if(extensionDisconnected)setStatus('message','');
   extensionDisconnected=false;
-  $('local-mode').hidden=!wishApi.isLocal;
   if(!writing)$('create-wish').disabled=pendingNewCover;
   const previousId=state.wish?.id;
   state={wish:null,entries:[],watchItems:[],observations:[],...data};
