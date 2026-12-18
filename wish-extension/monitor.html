@@ -1,1 +1,94 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>心愿每日监测</title><style>body{max-width:850px;margin:40px auto;padding:24px;font:16px system-ui;background:#f7f6f2;color:#243a35}section,article{background:white;padding:24px;border-radius:16px;margin:20px 0}input,button{padding:10px;margin:8px 5px}input[type=url]{width:65%}button{cursor:pointer}#message{white-space:pre-wrap}small{color:#59665f}a{color:#246c59}</style><p><a href="home.html">我的心愿首页</a></p><h1>心愿每日监测</h1><p>添加商品链接，每天查看价格变化。</p><section><form id="settings"><label>每日检查时间 <input id="time" type="time" value="18:00" required></label><label><input id="enabled" type="checkbox" checked>启用每日检查</label><button>保存设置</button></form><small>使用电脑本地时间。检查会打开临时后台标签页，完成后关闭。浏览器关闭或电脑休眠时无法检查，恢复后补查当天任务。登录或验证需要你在闲鱼页面完成。</small></section><section><form id="add"><input id="url" type="url" required placeholder="粘贴闲鱼商品链接"><input id="target" type="number" min="0" step="0.01" placeholder="目标价（选填）"><button>添加商品</button></form><button id="run">立即检查全部商品</button><button id="export">导出全部记录</button><p id="message" role="status"></p></section><div id="items"></div><script src="monitor.js"></script></html>
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心愿每日监测</title>
+<link rel="stylesheet" href="home.css?v=3c436f7c3d89">
+<style>
+  body { max-width:850px; margin:32px auto; padding:0 clamp(16px,4vw,24px); }
+  article { background:white; padding:22px; border-radius:16px; margin:18px 0; border:1px solid var(--line); }
+  small, .item-number { color:var(--muted); }
+  #settings, .product-heading, .actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; }
+  #settings { margin-bottom:12px; }
+  #settings label { display:flex; align-items:center; gap:8px; margin:0; }
+  #time { width:auto; margin:0; }
+  #add { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto; align-items:end; gap:12px; }
+  #add label { margin:0; }
+  #add .url { grid-column:1/-1; }
+  #message, pre { white-space:pre-wrap; overflow-wrap:anywhere; }
+  #message:empty, #name-error:empty { display:none; }
+  .actions { margin-top:16px; }
+  .product-heading { flex-wrap:nowrap; justify-content:space-between; }
+  .product-heading a { overflow-wrap:anywhere; font-weight:600; text-underline-offset:4px; }
+  .product-heading button { flex-shrink:0; font-size:13px; min-height:34px; padding:5px 14px; }
+  .item-number { font-size:12px; display:block; margin-top:4px; }
+  article p, li { font-size:14px; overflow-wrap:anywhere; }
+  article ul { padding-left:20px; }
+  article > button { margin-top:12px; }
+  #rename h2 { margin-top:0; }
+  #name-error { color:var(--accent-ink); }
+  @media (max-width:600px) {
+    #add { grid-template-columns:1fr; }
+    #add button { justify-self:start; }
+    article { padding:16px; }
+    .actions { gap:8px; }
+    .actions button { font-size:13px; padding-inline:12px; }
+  }
+</style>
+<body>
+<p><a href="index.html?view=wishes&amp;v=20261214b">我的心愿首页</a></p>
+<h1>心愿每日监测</h1>
+<p id="connecting" role="status">正在连接价格扩展…</p>
+<article id="extension-info" hidden>
+  <h2>闲鱼价格监测需要浏览器扩展</h2>
+  <p id="connection-error"></p>
+  <ol>
+    <li><a href="https://github.com/worldjanezhao-hash/asuwish/archive/refs/heads/main.zip">下载项目压缩包</a>并解压。</li>
+    <li>在电脑 Chrome 打开 <code>chrome://extensions</code>，开启开发者模式。</li>
+    <li>点击“加载已解压的扩展程序”，选择 <code>wish-extension</code> 文件夹，再刷新本页。</li>
+  </ol>
+  <p>免安装体验与扩展账本分开保存。只想记录心愿、解锁贴纸或生成纪念卡，可以直接返回。</p>
+  <a href="index.html?view=wishes">返回我的心愿 ↗</a>
+</article>
+<main id="monitor-controls" hidden>
+<p>添加商品链接，每天查看价格变化。</p>
+<section>
+  <form id="settings">
+    <label>每日检查时间 <input id="time" type="time" value="18:00" required></label>
+    <label><input id="enabled" type="checkbox" checked>启用每日检查</label>
+    <button>保存设置</button>
+  </form>
+  <small>使用电脑本地时间。检查会打开临时后台标签页，完成后关闭。浏览器关闭或电脑休眠时无法检查，恢复后补查当天任务。登录或验证需要你在闲鱼页面完成。</small>
+</section>
+<section>
+  <form id="add">
+    <label class="url">闲鱼商品链接<input id="url" type="url" required placeholder="粘贴闲鱼商品链接"></label>
+    <label>自定义名称（选填）<input id="custom-name" maxlength="40" placeholder="例如，森贝儿圣诞套装"></label>
+    <label>目标价（元，选填）<input id="target" type="number" min="0" step="0.01" placeholder="0.00"></label>
+    <button id="add-submit">添加商品</button>
+  </form>
+  <div class="actions">
+    <button id="run" class="secondary">立即检查全部商品</button>
+    <button id="export" class="secondary">导出全部记录</button>
+  </div>
+  <p id="message" role="status"></p>
+</section>
+<div id="items"></div>
+</main>
+<dialog id="rename" aria-labelledby="rename-title">
+  <form id="rename-form">
+    <h2 id="rename-title">重命名监测链接</h2>
+    <p id="rename-product"></p>
+    <label>自定义名称<input id="rename-input" maxlength="40" autofocus aria-describedby="rename-tip"></label>
+    <small id="rename-tip">最多 40 个字符。清空后保存，恢复商品标题或编号。</small>
+    <p id="name-error" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="cancel-rename" class="secondary">取消</button>
+      <button id="save-name">保存名称</button>
+    </div>
+  </form>
+</dialog>
+<script src="connection.js?v=f27ffa8ee83d"></script>
+<script src="monitor.js?v=86992dc0d5ae"></script>
+</body>
+</html>

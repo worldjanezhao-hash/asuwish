@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 120 120">
+  <defs>
+    <path id="cut" d="M57.4 6.2 Q60 1 62.6 6.2 L76.9 34.2 Q78.2 36.9 81.2 37.4 L112.2 42.2 Q118 43.2 113.9 47.3 L91.6 69.5 Q89.5 71.6 90 74.6 L94.9 105.6 Q95.9 111.4 90.7 108.7 L62.7 94.4 Q60 93 57.3 94.4 L29.3 108.7 Q24.1 111.4 25.1 105.6 L30 74.6 Q30.5 71.6 28.4 69.5 L6.1 47.3 Q2 43.2 7.8 42.2 L38.8 37.4 Q41.8 36.9 43.1 34.2Z"/>
+    <linearGradient id="rim" x1=".23" y1="0" x2=".72" y2="1">
+      <stop stop-color="#fff8fb"/>
+      <stop offset=".19" stop-color="#e5abc2"/>
+      <stop offset=".32" stop-color="#fff"/>
+      <stop offset=".47" stop-color="#d19ab2"/>
+      <stop offset=".57" stop-color="#ffe5f1"/>
+      <stop offset=".74" stop-color="#fff"/>
+      <stop offset=".87" stop-color="#b87592"/>
+      <stop offset="1" stop-color="#ffeff6"/>
+    </linearGradient>
+    <radialGradient id="gel" cx=".52" cy=".52" r=".51">
+      <stop stop-color="#ffb4d2"/>
+      <stop offset=".53" stop-color="#ff8fbb"/>
+      <stop offset=".8" stop-color="#ffc3da"/>
+      <stop offset="1" stop-color="#ffe1ec" stop-opacity=".68"/>
+    </radialGradient>
+    <linearGradient id="glaze" x2=".38" y2="1">
+      <stop stop-color="white" stop-opacity=".88"/>
+      <stop offset=".45" stop-color="white" stop-opacity=".06"/>
+      <stop offset=".8" stop-color="#d24981" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#fff1f8" stop-opacity=".54"/>
+    </linearGradient>
+    <linearGradient id="foil" x2=".8" y2="1">
+      <stop stop-color="#fff0fa"/>
+      <stop offset=".38" stop-color="#fff"/>
+      <stop offset=".47" stop-color="#936176"/>
+      <stop offset="1" stop-color="#e6a6c5"/>
+    </linearGradient>
+    <pattern id="dust" width="29" height="23" patternUnits="userSpaceOnUse" patternTransform="rotate(19)">
+      <path fill="#fff1fa" d="m1 3 2-1 .5 2-1.5.5z M18 20h1v2h-2z M27 5h1v1h-1z M12 7l2-1-.5 1.6z M8 16h1v1H8z M23 12h1v1.6h-2z"/>
+      <path fill="#cc5f90" d="m11 20 1.1-.5.4 1.6-1.6.4z M26 1h1v1h-1z M4 10h1v1H4z M19 5l1.6-1 .4 1.6-1.4.6z M15 13h1v1h-1z M1 21h1v1H1z"/>
+    </pattern>
+    <path id="flake" d="M-2-1 0-2.4 2.2-1 2 1.2 0 2.2-2 1Z"/>
+    <path id="spark" d="M0-5Q.5-.6 4.3 0 0.6.4 0 5-.5.6-4.3 0-0.6-.4 0-5"/>
+  </defs>
+  <use href="#cut" transform="translate(0 1.4)" fill="none" opacity=".46" stroke="#58303e" stroke-width="1.4"/>
+  <use href="#cut" fill="url(#rim)" fill-opacity=".52" stroke="#c88ba3" stroke-width="1.2"/>
+  <use href="#cut" fill="url(#gel)" fill-opacity=".94" stroke="url(#rim)" stroke-opacity=".68" stroke-width="6" transform="translate(3 3.1) scale(.95)"/>
+  <use href="#cut" fill="none" stroke="#d45c8d" stroke-width="2" opacity=".56" transform="translate(7.8 8.06) scale(.87)"/>
+  <use href="#cut" fill="url(#dust)" opacity=".82"/>
+  <path fill="#fffafd" opacity=".87" d="M53 28l2-2 1 3-2 1z M18 45h3v3h-3z M27 51l1 1-1 4-2-1z M41 64l3 1-1 2-3-1z M53 51l2-2 1 2-3 2z M48 41h2v2h-2z M46 74l3 2-3 1z M60 62l2-2 2 3-3 1z M61 42l4-1-2 3z M70 50h2v3h-2z M84 45l2-3 1 2-1 2z M91 55h3v2h-3z M83 78l2 1-1 3-1-1z M67 82l4-1-2 3z M38 86l2-2 1 3-2 1z M30 97l5-2-3 4z"/>
+  <path fill="#994868" opacity=".74" d="M60 24h2v2h-2z M45 39l1-2 3 1-2 2z M20 56l3-1-1 3z M49 53l4 1-1 2-3-1z M34 73h2v3h-2z M67 47l3-1-2 3z M92 49l4-1-2 4z M72 67l2-1 1 2-2 1z M65 78h2v3h-2z M81 92l1-2 3 2-2 2z"/>
+  <g fill="url(#foil)">
+    <use href="#flake" transform="translate(60 22) scale(.96)"/>
+    <use href="#flake" transform="translate(69 38) rotate(80)"/>
+    <use href="#flake" transform="translate(79 49) scale(1.17)"/>
+    <use href="#flake" transform="translate(96 47) scale(.88)"/>
+    <use href="#flake" transform="translate(40 45) rotate(42) scale(1.29)"/>
+    <use href="#flake" transform="translate(23 52) rotate(98) scale(.85)"/>
+    <use href="#flake" transform="translate(50 57) scale(.9)"/>
+    <use href="#flake" transform="translate(34 90) scale(1.2)"/>
+    <use href="#flake" transform="translate(52 79) rotate(30)"/>
+    <use href="#flake" transform="translate(69 71) scale(1.25)"/>
+    <use href="#flake" transform="translate(85 85) rotate(30) scale(.9)"/>
+  </g>
+  <g fill="#a94c71">
+    <use href="#flake" transform="translate(54 33) rotate(35) scale(.88)"/>
+    <use href="#flake" transform="translate(30 46) scale(.65)"/>
+    <use href="#flake" transform="translate(65 55) rotate(12) scale(.7)"/>
+    <use href="#flake" transform="translate(86 58) scale(.78)"/>
+    <use href="#flake" transform="translate(38 64) scale(.9)"/>
+    <use href="#flake" transform="translate(44 84) rotate(40) scale(.6)"/>
+    <use href="#flake" transform="translate(76 80) scale(.73)"/>
+  </g>
+  <use href="#cut" fill="url(#glaze)"/>
+  <g stroke="white" fill="none" stroke-linecap="round">
+    <path d="M46 36 57.6 12 Q60 7.3 61.7 11 M10 46 29 43 M32 73 28 96 M92 65 105 52" stroke-width="3.3"/>
+    <path d="m14 50 8 8 M69 91 90 102 M93 42 108 44 M65 16 71 28 M39 99 52 92" stroke-width="1.5"/>
+  </g>
+  <g fill="white">
+    <use href="#spark" transform="translate(45 51) rotate(12) scale(1.24)"/>
+    <use href="#spark" transform="translate(80 70) rotate(-8)"/>
+    <use href="#spark" transform="translate(59 83) scale(.74)"/>
+    <circle cx="64" cy="33" r="1.9"/><circle cx="26" cy="61" r="1.7"/><circle cx="81" cy="91" r="2.3"/>
+  </g>
+</svg>

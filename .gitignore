@@ -8,3 +8,5 @@ __pycache__/
 wish-backup*.json
 wish-monitor*.json
 wish-price-observations*.json
+
+/output/

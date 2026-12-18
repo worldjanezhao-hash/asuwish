@@ -50,4 +50,30 @@ $('export').onclick = async () => {
 
 $('monitor').onclick = () => chrome.runtime.openOptionsPage();
 
-$('home').onclick = () => chrome.tabs.create({url:chrome.runtime.getURL('home.html')});
+$('home').onclick = () => chrome.tabs.create({url:chrome.runtime.getURL('index.html')});
+
+$('pre-upgrade').onclick = async () => {
+  try {
+    const result = await chrome.runtime.sendMessage({type:'backupReady'});
+    if (!result.ok) throw Error(result.error);
+    const backup = await new Promise((resolve, reject) => {
+      const open = indexedDB.open('asuwish-backups', 1);
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const db = open.result;
+        const req = db.transaction('snapshots').objectStore('snapshots').get('before-0.9.0');
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+        db.close();
+      };
+    });
+    if (!backup) throw Error('未找到升级前备份');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
+    a.download = 'wish-backup-before-0.9.0.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  } catch (error) {
+    $('message').textContent = error.message;
+  }
+};
